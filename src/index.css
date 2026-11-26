@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --pv-bg: #f8fafc;
+    --pv-surface: #ffffff;
+    --pv-surface-muted: #f1f5f9;
+    --pv-border: #e2e8f0;
+    --pv-text: #0f172a;
+    --pv-text-muted: #475569;
+    --pv-accent: #059669;
+    --pv-accent-secondary: #7c3aed;
+    --pv-accent-sky: #0284c7;
+    --pv-accent-coral: #ea580c;
+    --pv-accent-pink: #db2777;
+  }
+
+  html.colourful {
+    --pv-bg: #fffaf5;
+    --pv-surface: rgba(255, 255, 255, 0.86);
+    --pv-surface-muted: rgba(248, 250, 252, 0.88);
+    --pv-border: rgba(139, 92, 246, 0.22);
+    --pv-text: #0f172a;
+    --pv-text-muted: #475569;
+  }
+
+  html.dark {
+    --pv-bg: #0b1120;
+    --pv-surface: #111827;
+    --pv-surface-muted: #1e293b;
+    --pv-border: #1f2937;
+    --pv-text: #f8fafc;
+    --pv-text-muted: #94a3b8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--pv-bg);
+    color: var(--pv-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Vibrant multi-hue ambient gradient mesh for Colourful theme */
+.pv-colourful-mesh {
+  background-color: #fffbf6;
+  background-image:
+    radial-gradient(at 4% 8%, rgba(16, 185, 129, 0.24) 0px, transparent 48%),
+    radial-gradient(at 92% 6%, rgba(139, 92, 246, 0.25) 0px, transparent 46%),
+    radial-gradient(at 84% 46%, rgba(56, 189, 248, 0.24) 0px, transparent 48%),
+    radial-gradient(at 10% 62%, rgba(251, 146, 60, 0.22) 0px, transparent 48%),
+    radial-gradient(at 52% 88%, rgba(244, 114, 182, 0.22) 0px, transparent 50%),
+    radial-gradient(at 90% 88%, rgba(16, 185, 129, 0.18) 0px, transparent 45%);
+}
+
+.pv-dark-mesh {
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(at 12% 10%, rgba(16, 185, 129, 0.12) 0px, transparent 46%),
+    radial-gradient(at 85% 18%, rgba(139, 92, 246, 0.14) 0px, transparent 48%),
+    radial-gradient(at 60% 85%, rgba(14, 165, 233, 0.1) 0px, transparent 48%);
+}
+
+.pv-light-mesh {
+  background-color: #f8fafc;
+}
+
+/* Colourful theme headline and card surface accents */
+html.colourful .pv-hero-gradient-text {
+  background-image: linear-gradient(115deg, #059669 0%, #7c3aed 48%, #0284c7 80%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.colourful .pv-glass-card {
+  background-color: rgba(255, 255, 255, 0.84);
+  border-color: rgba(139, 92, 246, 0.2);
+  box-shadow: 0 10px 30px -12px rgba(124, 58, 237, 0.12);
+}
+
+@keyframes pv-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.pv-ambient-orb {
+  animation: pv-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pv-ambient-orb {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ProjectVerse — Kruthi S.",
+  "description": "Personal developer portfolio, project explorer, and admin workspace for Kruthi S.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
